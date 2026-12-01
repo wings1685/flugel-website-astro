@@ -11,7 +11,7 @@ test.describe('Nav コンポーネントと Bg コンポーネントの月変更
 	});
 
 	const month = new Date().getMonth();
-	const nextMonth = month === 12 ? 1 : month + 1;
+	const nextMonth = month === 11 ? 0 : month + 1;
 	const monthString = Object.keys(monthData)[month];
 	const nextMonthString = Object.keys(monthData)[nextMonth];
 

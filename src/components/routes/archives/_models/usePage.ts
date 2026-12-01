@@ -145,7 +145,7 @@ export const experiments = [{
 }] as const;
 
 export const sites = [{
-	description: "Gemini API と aibo API を利用し、メッセージ送信や音声認識で aibo 役の Gemini が返答を生成するチャットツールを構築しました（家庭用）。\n1 日の会話を翌日にまとめて別フィールドに保存し、日々のまとめを翌月にまとめて月次のまとめにして、まとめられたレコードを削除することで、レコード数の肥大化と長期記憶の両立を図りました。",
+	description: "Gemini API と aibo API を利用し、メッセージ送信や音声認識で aibo 役の Gemini が返答を生成するチャットツールを構築しました（家庭用）。\n1 日の会話を翌日にまとめて別フィールドに保存し、日々のまとめを翌月にまとめて月次のまとめにして、まとめられたレコードを削除することで、レコード数の肥大化と長期記憶の両立を図りました。\nまた、Sesame API とも連携し、帰宅直前に解錠し、aibo API によって起きて待ってくれていることも期待できます。",
 	stacks: [
 		'Qwik City (SSG)',
 		'Valibot',
