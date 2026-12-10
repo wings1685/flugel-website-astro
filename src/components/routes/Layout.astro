@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import { buildMeta } from "@/_global/lib/meta";
 import { Footer, Header, Nav } from "@/components/shared/Sections";
 import { Bg } from "../integrations";
@@ -25,6 +26,7 @@ const meta = buildMeta({ ...props, globData, pageData });
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400&display=swap" />
 		<MetaTags { ...meta } />
+		<ClientRouter />
 	</head>
 	<body>
 		<Header />
