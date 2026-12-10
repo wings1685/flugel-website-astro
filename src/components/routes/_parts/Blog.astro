@@ -1,4 +1,5 @@
 ---
+import { integration } from "@/_global/lib/shared";
 import { Glass, VerticalList } from "@/components/shared/Sections";
 import { PageTitle } from "@/components/shared/Typography";
 import { Entries } from "@/components/integrations";
@@ -8,7 +9,7 @@ import "./Blog.sass";
 <Glass as="section">
 	<PageTitle icon="rss">記事</PageTitle>
 	<VerticalList id="blog_entries">
-		<Entries client:idle>
+		<Entries client:only={ integration }>
 			<Icon type="arrow" />
 		</Entries>
 	</VerticalList>
