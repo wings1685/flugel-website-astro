@@ -8,8 +8,8 @@ export type AstroHTMLAttributes = {
 	ul: HTMLAttributes<'ul'>;
 };
 
-export type Sizes = 'small' | 'medium' | 'large' | 'extrasmall' | 'extralarge' | 'none';
 export type Directions = 'left' | 'center' | 'right' | 'justify';
+export type Sizes = 'small' | 'medium' | 'large' | 'extrasmall' | 'extralarge' | 'none';
 
 export type DeepGuard<T> = {
 	readonly [K in keyof T]: T[K] extends object

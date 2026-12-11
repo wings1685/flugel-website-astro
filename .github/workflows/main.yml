@@ -37,6 +37,8 @@ jobs:
           retention-days: 7
 
   deploy:
+    name: Deploy
+    needs: test  # test Jobが成功しないと実行されない
     runs-on: ubuntu-latest
 
     steps:

@@ -6,14 +6,11 @@ import "./Glass.sass";
 type Props = {
 	mini?: boolean;
 	isDark?: boolean;
-} & (
-	| (AstroHTMLAttributes['div'] & {
-		as?: 'div';
-	})
-	| (AstroHTMLAttributes['section'] & {
-		as: 'section';
-	})
-);
+} & ((AstroHTMLAttributes['div'] & {
+	as?: 'div';
+}) | (AstroHTMLAttributes['section'] & {
+	as: 'section';
+}));
 
 const props: DeepGuard<Props> = Astro.props;
 const { as, mini, isDark, ...rest } = props;

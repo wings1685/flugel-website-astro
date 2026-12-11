@@ -2,6 +2,7 @@
 	import { useStore } from "@/_global/piquo";
 	import type { VueHTMLAttributes } from "./_models/types";
 	import "@/components/shared/Sections/Glass.sass";
+import { computed } from "vue";
 
 	type LinkProps = VueHTMLAttributes['a'] & {
 		href: string;
@@ -17,7 +18,7 @@
 
 	const { navOpened, setNavOpened } = useStore('navOpened');
 
-	const isLink = !!props.href;
+	const isLink = computed(() => !!props.href);
 
 	const handleClick = () => {
 		if (isLink) {

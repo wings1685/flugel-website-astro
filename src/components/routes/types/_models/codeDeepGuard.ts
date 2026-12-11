@@ -4,7 +4,5 @@ export const codes = {
     ? DeepGuard<T[K]>
   : T[K];
 };`,
-	glass: `export default function Glass(props: DeepGuard<Props>) {
-  ...
-}`
+	glass: `const props: DeepGuard<Props> = Astro.props;`
 } as const;

@@ -2,10 +2,16 @@ import { Index, onMount } from "solid-js";
 import { createStore } from "solid-js/store";
 import { fetchEntries } from "@/components/routes/_models/usePage";
 import { GlassButton } from "@/components/integrations";
+import type { JSX } from "solid-js";
 import type { BlogEntries } from "@/components/routes/_models/schema";
 import "@/components/shared/Typography/Paragraph.sass";
+import type { DeepGuard } from "@/_global/types/types";
 
-export default function Entries() {
+type Props = {
+	children: JSX.Element;
+};
+
+export default function Entries(props: DeepGuard<Props>) {
 	const formatDate = (published: BlogEntries[number]['published']) => (new Date(published)).toLocaleDateString('ja-JP', {
 		year: "numeric",
 		month: "long",
@@ -31,7 +37,7 @@ export default function Entries() {
 					<article>
 						<GlassButton href={ entry().link } target="_blank">
 							<p>{ entry().title }</p>
-							<slot />
+							{ props.children }
 						</GlassButton>
 						<span class="published">{ formatDate(entry().published )}</span>
 						<p class="paragraph summary">{ entry().summary }</p>

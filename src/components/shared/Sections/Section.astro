@@ -2,9 +2,7 @@
 import type { AstroHTMLAttributes, DeepGuard } from "@/_global/types/types";
 import "./Section.sass";
 
-type Props = AstroHTMLAttributes['section'];
-
-const props: DeepGuard<Props> = Astro.props;
+const props: DeepGuard<AstroHTMLAttributes['section']> = Astro.props;
 ---
 <section class:list={[ 'section', props.class ]} { ...props }>
 	<slot />
