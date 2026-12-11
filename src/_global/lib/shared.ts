@@ -19,4 +19,4 @@ export type Months = typeof months[number];
 
 export const integration: 'solid' | 'svelte' | 'vue' = 'solid';
 
-export const isSPA = false;
+export const isSPA = true;
