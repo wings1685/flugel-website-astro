@@ -12,15 +12,13 @@ type Props = {
 export default function NavButton(props: DeepGuard<Props>) {
 	const { selectedMonth, setSelectedMonth } = useStore('selectedMonth');
 
-	const handleClick = (e: Event, key: Months) => {
-		e.preventDefault();
-
+	const handleClick = () => {
 		if (selectedMonth()) return;
 
-		setSelectedMonth(key);
+		setSelectedMonth(props.month);
 	};
 
 	return (
-		<button onClick={ (e: Event) => handleClick(e, props.month) } class="glass mini is_dark btn_nav" classList={{ ...propsClass(props) }} data-testid="btn-nav" data-month={ props.month }>{ props.name }</button>
+		<button type="button" onClick={ handleClick } class="glass mini is_dark btn_nav" classList={{ ...propsClass(props) }} data-testid="btn-nav" data-month={ props.month }>{ props.name }</button>
 	)
 }

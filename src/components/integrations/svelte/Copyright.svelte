@@ -5,7 +5,7 @@
 	let year = $state<number>(2026);
 
 	onMount(() => {
-		year = (new Date()).getFullYear()
+		year = (new Date()).getFullYear();
 	});
 </script>
 <p class="copyright monospace">{ flugel } &copy; { year }</p>

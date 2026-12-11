@@ -1,10 +1,10 @@
 <script setup lang="ts">
 	import { useStore } from "@/_global/piquo";
 	import type { Months } from "@/_global/lib/shared";
-	import type { JSX } from "vue/jsx-runtime";
+	import type { VueHTMLAttributes } from "./_models/types";
 	import "@/components/shared/Sections/Glass.sass";
 
-	type Props = /* @vue-ignore */ JSX.IntrinsicElements['button'] & {
+	type Props = VueHTMLAttributes['button'] & {
 		month: Months;
 		name: string;
 	};
@@ -13,14 +13,12 @@
 
 	const { selectedMonth, setSelectedMonth } = useStore('selectedMonth');
 
-	const handleClick = (e: Event, key: Months) => {
-		e.preventDefault();
-
+	const handleClick = () => {
 		if (selectedMonth()) return;
 
-		setSelectedMonth(key);
+		setSelectedMonth(props.month);
 	};
 </script>
 <template>
-	<button @click="(e: Event) => handleClick(e, props.month)" :class="[ 'glass mini is_dark btn_nav', props.class ]" data-testid="btn-nav" :data-month="props.month">{{ props.name }}</button>
+	<button type="button" @click="handleClick" :class="[ 'glass mini is_dark btn_nav', props.class ]" data-testid="btn-nav" :data-month="props.month">{{ props.name }}</button>
 </template>

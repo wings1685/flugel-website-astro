@@ -10,6 +10,7 @@ import "@/_global/styles/global.sass";
 
 const globData = import.meta.glob('./**/_data/meta.yaml', { eager: true }) as YamlFiles;
 const pageData = import.meta.glob('./**/Page.astro');
+const isSpa = import.meta.env.MODE === 'spa';
 
 const props: DeepGuard<MetaProps> = Astro.props;
 const meta = buildMeta({ ...props, globData, pageData });
@@ -26,7 +27,7 @@ const meta = buildMeta({ ...props, globData, pageData });
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400&display=swap" />
 		<MetaTags { ...meta } />
-		<ClientRouter />
+		{isSpa && <ClientRouter />}
 	</head>
 	<body>
 		<Header />

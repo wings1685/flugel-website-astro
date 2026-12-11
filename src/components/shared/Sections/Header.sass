@@ -80,11 +80,11 @@ header
 					top: 24px
 				&::after
 					bottom: 24px
-		input:checked
-			&~a.glass.mini:not(#btn_nav)
+		&:has(input:checked)
+			a.glass.mini:not(#btn_nav)
 				height: 60px
 				opacity: 1
-			&~#btn_nav span
+			#btn_nav span
 				&::before
 					top: 29px
 					transform: rotate(135deg)
@@ -115,10 +115,10 @@ header
 					top: 18px
 				&::after
 					bottom: 18px
-		input:checked
-			&~a.glass.mini:not(#btn_nav)
+		&:has(input:checked)
+			a.glass.mini:not(#btn_nav)
 				height: 50px
-			&~#btn_nav span
+			#btn_nav span
 				&::before
 					top: 25px
 				&::after

@@ -7,10 +7,13 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:spa": "astro dev --mode spa",
     "build": "astro build",
+    "build:spa": "astro build --mode spa",
     "preview": "astro preview",
     "astro": "astro",
 	"test": "astro build && npx playwright test",
+	"test:spa": "astro build:spa && npx playwright test",
 	"test:ui": "astro build && npx playwright test --ui"
   },
   "dependencies": {

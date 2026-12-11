@@ -6,8 +6,9 @@
 	import type { Months } from "@/_global/lib/shared";
 	import "../Bg.sass";
 
-	let currentMonth = $state<Months>();
 	const { selectedMonth, setSelectedMonth } = useStore('selectedMonth');
+
+	let currentMonth = $state<Months>();
 
 	let elBg: HTMLImageElement;
 	const imagePath = '/images/bg/';

@@ -12,6 +12,7 @@
 		published: '2026-01-01 00:00:00',
 		summary: "********** ********** ********** ********** ********** ********** ********** ********** ********** ********** ********** **********",
 	})));
+
 	const formatDate = (published: BlogEntries[number]['published']) => (new Date(published)).toLocaleDateString('ja-JP', {
 		year: "numeric",
 		month: "long",
@@ -19,6 +20,7 @@
 		hour: "2-digit",
 		minute: "2-digit",
 	});
+
 	onMount(() => {
 		const getEntries = async () => { entries = await fetchEntries() };
 		getEntries();
@@ -27,7 +29,7 @@
 {#each entries as entry}
 	<li>
 		<article>
-			<GlassButton as="a" href={ entry.link } target="_blank">
+			<GlassButton href={ entry.link } target="_blank">
 				<p>{ entry.title }</p>
 				{@render props.children?.()}
 			</GlassButton>

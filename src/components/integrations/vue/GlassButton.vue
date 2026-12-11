@@ -1,35 +1,37 @@
 <script setup lang="ts">
 	import { useStore } from "@/_global/piquo";
-	import type { JSX } from "vue/jsx-runtime";
+	import type { VueHTMLAttributes } from "./_models/types";
 	import "@/components/shared/Sections/Glass.sass";
 
-	type Props = ( | (/* @vue-ignore */ JSX.IntrinsicElements['a'] & {
-		as: 'a';
+	type LinkProps = VueHTMLAttributes['a'] & {
 		href: string;
 		target?: '_blank';
-	}) | (/* @vue-ignore */ JSX.IntrinsicElements['div'] & {
-		as: 'div';
+	};
+	type ButtonProps = VueHTMLAttributes['button'] & {
 		href?: never;
-	}));
+		target?: never;
+	};
+	type Props = LinkProps | ButtonProps;
 
 	const props = defineProps<Props>();
 
 	const { navOpened, setNavOpened } = useStore('navOpened');
 
-	const handleClick = (e?: Event) => {
-		if (e) {
-			e.preventDefault();
-			setNavOpened(!navOpened());
-		} else {
+	const isLink = !!props.href;
+
+	const handleClick = () => {
+		if (isLink) {
 			setNavOpened(false);
+		} else {
+			setNavOpened(!navOpened());
 		}
 	};
 </script>
 <template>
-	<a v-if="props.as === 'a'" v-bind="props" @click="() => handleClick()" :class="[ 'glass mini is_dark', props.class ]">
+	<a v-if="isLink" v-bind="props" @click="handleClick" :class="[ 'glass mini is_dark', props.class ]">
 		<slot />
 	</a>
-	<div v-else v-bind="props" @click="handleClick" :class="[ 'glass mini is_dark', props.class ]">
+	<button v-else v-bind="props" type="button" @click="handleClick" :class="[ 'glass mini is_dark', props.class ]">
 		<slot />
-	</div>
+	</button>
 </template>

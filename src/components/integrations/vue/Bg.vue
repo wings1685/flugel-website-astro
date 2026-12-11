@@ -6,8 +6,9 @@
 	import type { Months } from "@/_global/lib/shared";
 	import "../Bg.sass";
 
-	const currentMonth = ref<Months>();
 	const { selectedMonth, setSelectedMonth } = useStore('selectedMonth');
+
+	const currentMonth = ref<Months>();
 
 	const elBg = useTemplateRef('elBg');
 	const imagePath = '/images/bg/';

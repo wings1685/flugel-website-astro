@@ -1,34 +1,36 @@
 import { Dynamic } from "solid-js/web";
 import { useStore } from "@/_global/piquo";
 import { propsClass } from "@/_global/lib/utils";
-import type { JSX } from "solid-js";
+import type { SolidHTMLAttributes } from "./_models/types";
 import type { DeepGuard } from "@/_global/types/types";
 import "@/components/shared/Sections/Glass.sass";
+import { createMemo } from "solid-js";
 
-type Props = {
-	children: JSX.Element;
-} & ( | (JSX.IntrinsicElements['a'] & {
-	as: 'a';
+type LinkProps = SolidHTMLAttributes['a'] & {
 	href: string;
-}) | (JSX.IntrinsicElements['div'] & {
-	as: 'div';
+	target?: '_blank';
+};
+type ButtonProps = SolidHTMLAttributes['button'] & {
 	href?: never;
-}));
+	target?: never;
+};
+type Props = LinkProps | ButtonProps;
 
 export default function GlassButton(props: DeepGuard<Props>) {
 	const { navOpened, setNavOpened } = useStore('navOpened');
 
-	const handleClick = (e?: Event) => {
-		if (e) {
-			e.preventDefault();
-			setNavOpened(!navOpened());
-		} else {
+	const as = createMemo(() => !!props.href ? 'a' : 'button');
+
+	const handleClick = () => {
+		if (as() === 'a') {
 			setNavOpened(false);
+		} else {
+			setNavOpened(!navOpened());
 		}
 	};
 
 	return (
-		<Dynamic component={ props.as } { ...props } onClick={ (e: Event) => handleClick(props.as === 'a' ? undefined : e) } class="glass mini is_dark" classList={{ ...propsClass(props) }}>
+		<Dynamic component={ as() } { ...props } onClick={ handleClick } class="glass mini is_dark" classList={{ ...propsClass(props) }}>
 			{ props.children }
 		</Dynamic>
 	)

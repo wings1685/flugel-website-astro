@@ -23,7 +23,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build
-        run: npm run build
+        run: npm run build:spa
 
       - name: Test
         run: npx playwright test
@@ -54,7 +54,7 @@ jobs:
       - name: Install and Build
         run: |
           npm ci
-          npm run build
+          npm run build:spa
 
       # 3. SSH鍵の準備
       - name: Setup SSH

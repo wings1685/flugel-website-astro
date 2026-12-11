@@ -29,7 +29,7 @@ export default function Entries() {
 			{entry => (
 				<li>
 					<article>
-						<GlassButton as="a" href={ entry().link } target="_blank">
+						<GlassButton href={ entry().link } target="_blank">
 							<p>{ entry().title }</p>
 							<slot />
 						</GlassButton>

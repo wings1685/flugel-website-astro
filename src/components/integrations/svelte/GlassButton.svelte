@@ -1,40 +1,41 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { useStore } from "@/_global/piquo";
-	import type { Snippet } from "svelte";
-	import type { HTMLAttributes } from "svelte/elements";
+	import type { SvelteHTMLAttributes } from "./_models/types";
 	import "@/components/shared/Sections/Glass.sass";
 
-	type Props = {
-		children: Snippet;
-	} & ( | (HTMLAttributes<HTMLAnchorElement> & {
-		as: 'a';
+	type LinkProps = SvelteHTMLAttributes['all'] & {
 		href: string;
 		target?: '_blank';
-	}) | (HTMLAttributes<HTMLDivElement> & {
-		as: 'div';
+	};
+	type ButtonProps = SvelteHTMLAttributes['all'] & {
 		href?: never;
 		target?: never;
-	}));
+	};
+	type Props = (LinkProps | ButtonProps);
 
 	const props: Props = $props();
 
 	const { navOpened, setNavOpened } = useStore('navOpened');
 
-	const handleClick = (e?: Event) => {
-		if (e) {
-			e.preventDefault();
-			setNavOpened(!navOpened());
-		} else {
+	const isLink = $derived(!!props.href);
+
+	const handleClick = () => {
+		if (isLink) {
 			setNavOpened(false);
+		} else {
+			setNavOpened(!navOpened());
 		}
 	};
 </script>
-{#if props.as === 'a'}
-	<a { ...props } onclick={ () => handleClick() } class={[ 'glass mini is_dark', props.class ]}>
+{#if isLink}
+	{@const linkProps = props as SvelteHTMLAttributes['a']}
+	<a { ...linkProps } onclick={ handleClick } class={[ 'glass mini is_dark', props.class ]}>
 		{@render props.children?.()}
 	</a>
 {:else}
-	<div { ...props } onclick={ (e: Event) => handleClick(e) } class={[ 'glass mini is_dark', props.class ]}>
+	{@const buttonProps = props as SvelteHTMLAttributes['button']}
+	<button { ...buttonProps } type="button" onclick={ handleClick } class={[ 'glass mini is_dark', props.class ]}>
 		{@render props.children?.()}
-	</div>
+	</button>
 {/if}
