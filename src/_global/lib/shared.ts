@@ -17,6 +17,6 @@ export const monthData = {
 export const months = Object.keys(monthData);
 export type Months = typeof months[number];
 
-export const integration: 'solid' | 'svelte' | 'vue' = 'svelte';
+export const integration: 'solid' | 'svelte' | 'vue' = 'vue';
 
-export const isSPA = true;
+export const isSPA = false;
