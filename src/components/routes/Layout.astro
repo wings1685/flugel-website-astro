@@ -5,6 +5,7 @@ import { isSPA } from "@/_global/lib/shared";
 import { Footer, Header, Nav } from "@/components/shared/Sections";
 import { Bg } from "../integrations";
 import { MetaTags } from "../shared/Utils";
+import WithComments from "@/_global/snippets/withComments.html?raw";
 import type { YamlFiles, MetaProps } from "@/_global/lib/meta";
 import type { DeepGuard } from "@/_global/types/types";
 import "@/_global/styles/global.sass";
@@ -27,6 +28,7 @@ const meta = buildMeta({ ...props, globData, pageData });
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400&display=swap" />
 		<MetaTags { ...meta } />
+		<Fragment set:html={ WithComments } />
 		{isSPA && <ClientRouter />}
 	</head>
 	<body>
